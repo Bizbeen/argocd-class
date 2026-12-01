@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: new-nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: new-nginx
+  template:
+    metadata:
+      labels:
+        app: new-nginx
+    spec:
+      containers:
+      - name: new-nginx
+        image: nginx:1.27
+        ports:
+        - containerPort: 80
